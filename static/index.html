@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alerta Temprana · Prevención del abandono escolar con IA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Barra de navegación -->
+  <header class="nav">
+    <a href="#inicio" class="brand"><span class="logo">AT</span> Alerta Temprana</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav id="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#analizar">Analizar estudiante</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Pantalla de inicio -->
+    <section id="inicio" class="hero">
+      <div class="hero-text">
+        <span class="tag">Inteligencia artificial para orientadores</span>
+        <h1>Detecta a tiempo a los estudiantes en riesgo de abandonar el bachillerato</h1>
+        <p>Ingresa los datos académicos y personales de un estudiante y nuestro modelo de IA estimará su nivel de riesgo, los factores que más influyen y acciones de apoyo recomendadas.</p>
+        <div class="hero-actions">
+          <a href="#analizar" class="btn primary">Comenzar análisis</a>
+          <a href="#como-funciona" class="btn ghost">¿Cómo funciona?</a>
+        </div>
+        <p class="status" id="apiStatus">Comprobando conexión con el modelo…</p>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="mini-gauge"><span>72%</span></div>
+        <p class="mini-title">Riesgo alto</p>
+        <ul><li>Asistencia baja</li><li>3 materias reprobadas</li><li>Trabaja 30 h/sem</li></ul>
+      </div>
+    </section>
+
+    <!-- 2. Descripción del funcionamiento -->
+    <section id="como-funciona" class="section">
+      <h2>¿Cómo funciona?</h2>
+      <div class="steps">
+        <article class="step"><span class="num">1</span><h3>Captura</h3><p>El orientador o docente ingresa promedio, asistencia, materias reprobadas y datos del contexto del estudiante.</p></article>
+        <article class="step"><span class="num">2</span><h3>Análisis con IA</h3><p>Un modelo <strong>Random Forest</strong>, entrenado con historiales de estudiantes, calcula la probabilidad de abandono.</p></article>
+        <article class="step"><span class="num">3</span><h3>Resultado y acción</h3><p>Se muestra el nivel de riesgo, los factores que más pesan y recomendaciones de intervención.</p></article>
+      </div>
+      <p class="note">⚠️ El resultado es una herramienta de apoyo: la decisión final siempre la toma una persona. Los datos no se guardan.</p>
+    </section>
+
+    <!-- 3. Módulo principal de interacción -->
+    <section id="analizar" class="section">
+      <h2>Analizar estudiante</h2>
+      <div class="workspace">
+        <!-- 4. Área para ingresar información -->
+        <form id="form" class="panel" novalidate>
+          <div class="panel-head">
+            <h3>Datos del estudiante</h3>
+            <button type="button" class="btn small ghost" id="btnEjemplo">Cargar ejemplo</button>
+          </div>
+
+          <fieldset>
+            <legend>Desempeño académico</legend>
+            <div class="grid">
+              <label>Promedio general (0–10)<input type="number" name="promedio" step="0.1" min="0" max="10" placeholder="Ej. 7.8"><small class="err"></small></label>
+              <label>Materias reprobadas<input type="number" name="materias_reprobadas" min="0" max="15" placeholder="Ej. 1"><small class="err"></small></label>
+              <label>Asistencia (%)<input type="number" name="asistencia" min="0" max="100" placeholder="Ej. 90"><small class="err"></small></label>
+              <label>Semestre<select name="semestre"><option value="">Selecciona…</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><small class="err"></small></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Contexto personal</legend>
+            <div class="grid">
+              <label>Edad<input type="number" name="edad" min="13" max="30" placeholder="Ej. 16"><small class="err"></small></label>
+              <label>Nivel socioeconómico<select name="nivel_socioeconomico"><option value="">Selecciona…</option><option value="0">Bajo</option><option value="1">Medio</option><option value="2">Alto</option></select><small class="err"></small></label>
+              <label>¿Trabaja?<select name="trabaja"><option value="">Selecciona…</option><option value="0">No</option><option value="1">Sí</option></select><small class="err"></small></label>
+              <label>Horas de trabajo / semana<input type="number" name="horas_trabajo" min="0" max="60" placeholder="0 si no trabaja"><small class="err"></small></label>
+              <label>Tiempo de traslado (min)<input type="number" name="tiempo_traslado" min="0" max="240" placeholder="Ej. 30"><small class="err"></small></label>
+              <label>¿Cuenta con apoyo familiar?<select name="apoyo_familiar"><option value="">Selecciona…</option><option value="1">Sí</option><option value="0">No</option></select><small class="err"></small></label>
+              <label>¿Tiene beca?<select name="beca"><option value="">Selecciona…</option><option value="1">Sí</option><option value="0">No</option></select><small class="err"></small></label>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="reset" class="btn ghost" id="btnLimpiar">Limpiar</button>
+            <button type="submit" class="btn primary" id="btnAnalizar">Analizar riesgo</button>
+          </div>
+        </form>
+
+        <!-- 5. Espacio para mostrar resultados de la IA -->
+        <aside id="resultado" class="panel result" aria-live="polite">
+          <div class="empty" id="resVacio">
+            <div class="empty-icon">📊</div>
+            <h3>Aquí aparecerá el resultado</h3>
+            <p>Completa el formulario y presiona <strong>Analizar riesgo</strong>.</p>
+          </div>
+          <div class="loading hidden" id="resCargando"><div class="spinner"></div><p>El modelo está analizando los datos…</p></div>
+          <div class="hidden" id="resContenido">
+            <h3>Resultado del análisis</h3>
+            <div class="gauge" id="gauge"><div class="gauge-inner"><span id="resProb">0%</span><small>probabilidad</small></div></div>
+            <p class="badge" id="resNivel">Riesgo</p>
+            <h4>Factores que más influyen</h4>
+            <ul class="factors" id="resFactores"></ul>
+            <h4>Recomendaciones</h4>
+            <ol class="recs" id="resRecs"></ol>
+            <p class="disclaimer">Estimación generada por IA. Úsala como apoyo para la orientación, no como etiqueta del estudiante.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>Prototipo académico · Aplicación web inteligente · 2026</footer>
+
+  <!-- 6. Mensajes de confirmación y error -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
